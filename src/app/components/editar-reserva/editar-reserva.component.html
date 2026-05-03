@@ -1,0 +1,80 @@
+<div class="container-editar">
+  <div class="editar-card">
+    <h2>Editar Reserva</h2>
+
+    <div *ngIf="loading" class="loading">
+      Cargando...
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <form [formGroup]="reservaForm" (ngSubmit)="guardarCambios()" *ngIf="!loading && reserva">
+      <div class="reserva-info">
+        <p><strong>Espacio:</strong> {{ reserva.Espacio?.nombre }}</p>
+        <p><strong>Usuario:</strong> {{ reserva.Usuario?.nombre }}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="fecha_reserva">Fecha:</label>
+        <input
+          id="fecha_reserva"
+          type="date"
+          formControlName="fecha_reserva"
+          required
+        />
+        <small *ngIf="reservaForm.get('fecha_reserva')?.invalid && reservaForm.get('fecha_reserva')?.touched" class="error">
+          La fecha es requerida
+        </small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="hora_inicio">Hora inicio:</label>
+          <select id="hora_inicio" formControlName="hora_inicio" required>
+            <option value="">Selecciona hora</option>
+            <option *ngFor="let hora of horaInicioOpciones" [value]="hora">
+              {{ hora }}
+            </option>
+          </select>
+          <small *ngIf="reservaForm.get('hora_inicio')?.invalid && reservaForm.get('hora_inicio')?.touched" class="error">
+            La hora es requerida
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="hora_fin">Hora fin:</label>
+          <select id="hora_fin" formControlName="hora_fin" required>
+            <option value="">Selecciona hora</option>
+            <option *ngFor="let hora of horaFinOpciones" [value]="hora">
+              {{ hora }}
+            </option>
+          </select>
+          <small *ngIf="reservaForm.get('hora_fin')?.invalid && reservaForm.get('hora_fin')?.touched" class="error">
+            La hora es requerida
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="observaciones">Observaciones:</label>
+        <textarea
+          id="observaciones"
+          formControlName="observaciones"
+          placeholder="Notas adicionales..."
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-primary" [disabled]="reservaForm.invalid">
+          Guardar Cambios
+        </button>
+        <button type="button" class="btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

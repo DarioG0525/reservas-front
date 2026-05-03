@@ -1,0 +1,115 @@
+<div class="page">
+  <div class="feedback error" *ngIf="error">{{ error }}</div>
+  <div class="feedback success" *ngIf="exito">{{ exito }}</div>
+
+  <section class="grid">
+    <article class="card form-card">
+      <div class="card-head">
+        <h3>Datos de la reserva</h3>
+        <span class="badge small">Horario 08:00 - 14:00</span>
+        <button class="btn-icon" type="button" (click)="eliminarReservaTemporal()">🧹</button>
+      </div>
+
+      <div class="price-summary compact" *ngIf="espacio">
+        <div>
+          <span>Precio por hora</span>
+          <strong>{{ formatoMoneda(espacio.precio_hora || 0) }}</strong>
+        </div>
+      </div>
+
+      <form [formGroup]="formulario" (ngSubmit)="crearReserva()" class="form-grid">
+
+        <label class="full">
+          <span>Usuario</span>
+          <select formControlName="usuarioId">
+            <option [ngValue]="null">Selecciona un usuario</option>
+            <option *ngFor="let usuario of usuarios" [ngValue]="usuario.id">
+              {{ usuario.nombre }} - {{ usuario.email }}
+            </option>
+          </select>
+        </label>
+
+        <label class="full">
+          <span>Fecha</span>
+          <input type="date" formControlName="fecha_reserva" />
+        </label>
+
+        <div class="hour-group full">
+          <label>
+            <span>Hora inicio</span>
+            <select formControlName="hora_inicio">
+              <option *ngFor="let hora of horaInicioOpciones" [value]="hora">{{ horaTexto(hora) }}</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Hora fin</span>
+            <select formControlName="hora_fin">
+              <option *ngFor="let hora of horaFinOpciones" [value]="hora">{{ horaTexto(hora) }}</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="full">
+          <span>Observaciones</span>
+          <textarea rows="2" formControlName="observaciones"></textarea>
+        </label>
+
+        <div class="actions full">
+          <button class="btn ghost" type="button" (click)="volver()">Cancelar</button>
+          <button class="btn primary" type="submit" [disabled]="enviando">
+            {{ enviando ? 'Reservando...' : 'Crear reserva' }}
+          </button>
+        </div>
+      </form>
+    </article>
+
+    <article class="card schedule-card">
+      <div class="card-head">
+        <h2>Horario semanal</h2>
+        <span class="badge">Bloques ocupados</span>
+      </div>
+
+      <p class="schedule-note">Solo se puede reservar dentro de la franja {{ rangoReservableTexto() }}.</p>
+
+      <div class="schedule">
+        <div class="schedule-row head">
+          <div class="hour-label">Hora</div>
+          <div class="day-label" *ngFor="let day of weekDays">{{ day.label }}<small>{{ day.short }}</small></div>
+        </div>
+
+        <div class="schedule-row" *ngFor="let hour of hourSlots">
+          <div class="hour-label">{{ horaTexto(hour) }}</div>
+
+          <button
+            type="button"
+            class="slot"
+            *ngFor="let day of weekDays"
+            [class.blocked]="estaBloqueado(day.iso, hour)"
+            [class.selected]="estaSeleccionado(day.iso, hour)"
+            [disabled]="estaBloqueado(day.iso, hour)"
+            (click)="seleccionarBloque(day.iso, hour)">
+            {{ estaBloqueado(day.iso, hour) ? 'Ocupado' : 'Libre' }}
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="card info-card" *ngIf="reservasEspacio.length > 0">
+    <div class="card-head">
+      <h2>Reservas detectadas para este espacio</h2>
+      <span class="badge">{{ reservasEspacio.length }}</span>
+    </div>
+
+    <div class="reserved-list">
+      <div class="reserved-item" *ngFor="let reserva of reservasEspacio">
+        <div>
+          <strong>{{ reserva.fecha_reserva }}</strong>
+          <span>{{ horaTexto(reserva.hora_inicio) }} - {{ horaTexto(reserva.hora_fin) }}</span>
+        </div>
+        <span class="reserved-user" *ngIf="reserva.Usuario">{{ reserva.Usuario.nombre }}</span>
+      </div>
+    </div>
+  </section>
+</div>

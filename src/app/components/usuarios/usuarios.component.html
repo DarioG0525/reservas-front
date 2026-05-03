@@ -1,0 +1,69 @@
+<div class="page">
+  <section class="grid">
+    <article class="card form-card">
+      <div class="card-head">
+        <h2>Nuevo usuario</h2>
+        <span class="badge">Formulario simple</span>
+      </div>
+
+      <form [formGroup]="usuarioForm" (ngSubmit)="crearUsuario()" class="form-grid">
+        <label>
+          <span>Nombre completo</span>
+          <input type="text" formControlName="nombre" placeholder="Mariana Lopez" />
+        </label>
+
+        <label>
+          <span>Correo</span>
+          <input type="email" formControlName="email" placeholder="mariana@email.com" />
+        </label>
+
+        <label>
+          <span>Telefono</span>
+          <input type="tel" formControlName="telefono" placeholder="300 123 4567" />
+        </label>
+
+        <label>
+          <span>Tipo</span>
+          <select formControlName="tipo">
+            <option value="miembro">Miembro</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </label>
+
+        <div class="actions full">
+          <button class="btn primary" type="submit" [disabled]="enviando">{{ enviando ? 'Creando...' : 'Crear usuario' }}</button>
+          <button class="btn ghost" type="button" (click)="usuarioForm.reset({ tipo: 'miembro' })">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="feedback error" *ngIf="error">{{ error }}</div>
+      <div class="feedback success" *ngIf="exito">{{ exito }}</div>
+    </article>
+
+    <article class="card list-card">
+      <div class="card-head">
+        <h2>Usuarios registrados</h2>
+        <button type="button" class="btn ghost small" (click)="cargarUsuarios()">Actualizar</button>
+      </div>
+
+      <div class="loading" *ngIf="cargando">Cargando usuarios...</div>
+
+      <div class="user-list" *ngIf="!cargando && usuarios.length > 0; else emptyUsers">
+        <div class="user-row" *ngFor="let usuario of usuarios" [class.active]="esActivo(usuario)">
+          <div>
+            <strong>{{ usuario.nombre }}</strong>
+            <p>{{ usuario.email }}</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn ghost small" (click)="editarUsuario(usuario)">Editar</button>
+            <button type="button" class="btn danger small" (click)="borrarUsuario(usuario)">Borrar</button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #emptyUsers>
+        <p class="empty">Todavia no hay usuarios creados.</p>
+      </ng-template>
+    </article>
+  </section>
+</div>

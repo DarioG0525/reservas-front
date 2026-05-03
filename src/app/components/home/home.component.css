@@ -1,0 +1,175 @@
+.page-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px 60px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.hero > div,
+.hero-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.hero > div {
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 230, 211, 0.3) 100%);
+  border: 2px solid var(--accent-soft);
+}
+
+.hero > div:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.hero-card {
+  padding: 28px;
+  background: linear-gradient(135deg, white 0%, var(--accent-soft) 100%);
+  border: 2px solid var(--secondary-gold);
+}
+
+.hero-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+h1,
+p,
+ol {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.hero-text,
+.hero-card li {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.hero-text {
+  margin-top: 16px;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn.primary {
+  background: var(--gradient-warm);
+  color: white;
+  box-shadow: 0 4px 16px rgba(139, 115, 85, 0.3);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 115, 85, 0.4);
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(139, 115, 85, 0.1);
+}
+
+.btn.secondary:hover {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 115, 85, 0.15);
+}
+
+.hero-card h2 {
+  color: var(--accent);
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  margin-top: 0;
+}
+
+.hero-card ol {
+  padding-left: 1.5rem;
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.hero-card li {
+  color: var(--text);
+}
+
+.hero-card li strong {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-shell {
+    padding: 32px 16px 44px;
+  }
+
+  .hero > div,
+  .hero-card {
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+

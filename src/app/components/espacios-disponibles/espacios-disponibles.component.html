@@ -1,0 +1,34 @@
+<div class="page">
+  <div class="hero-actions compact-actions-top">
+    <button type="button" class="btn primary" (click)="irCrearEspacio()">Crear espacio</button>
+  </div>
+
+
+  <div class="feedback success" *ngIf="exito">{{ exito }}</div>
+  <div class="feedback error" *ngIf="error">{{ error }}</div>
+
+  <div class="loading" *ngIf="cargando">Cargando espacios...</div>
+
+  <section class="spaces-grid" *ngIf="!cargando && espacios.length > 0; else emptySpaces">
+    <article class="space-card" *ngFor="let espacio of espacios; trackBy: trackById">
+      <div class="space-top">
+        <span class="pill">{{ getTipoBadge(espacio.tipo) }}</span>
+      </div>
+      <h2>{{ espacio.nombre }}</h2>
+      <p>{{ espacio.descripcion || 'Espacio preparado para actividades culturales.' }}</p>
+      <div class="space-meta">
+        <span *ngIf="espacio.horario_disponible">{{ espacio.horario_disponible }}</span>
+        <span *ngIf="espacio.precio_hora">{{ formatoMoneda(espacio.precio_hora) }} / hora</span>
+      </div>
+      <div class="space-actions">
+        <button type="button" class="btn primary" (click)="reservar(espacio)">Reservar</button>
+        <button type="button" class="btn ghost" (click)="borrarEspacio(espacio)">Borrar</button>
+      </div>
+    </article>
+  </section>
+
+  <ng-template #emptySpaces>
+    <div class="empty">No hay espacios disponibles en este momento.</div>
+  </ng-template>
+</div>
+

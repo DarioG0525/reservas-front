@@ -1,0 +1,118 @@
+<div class="container-editar">
+  <div class="editar-card">
+    <h2>{{ modoCreacion ? 'Crear Espacio' : 'Editar Espacio' }}</h2>
+
+    <div *ngIf="loading" class="loading">
+      Cargando...
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <form [formGroup]="espacioForm" (ngSubmit)="guardarCambios()" *ngIf="!loading">
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Nombre del espacio"
+          required
+        />
+        <small *ngIf="espacioForm.get('nombre')?.invalid && espacioForm.get('nombre')?.touched" class="error">
+          El nombre es requerido
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="tipo">Tipo:</label>
+        <input
+          id="tipo"
+          type="text"
+          formControlName="tipo"
+          placeholder="Ej: Salón, Oficina, etc."
+          required
+        />
+        <small *ngIf="espacioForm.get('tipo')?.invalid && espacioForm.get('tipo')?.touched" class="error">
+          El tipo es requerido
+        </small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="capacidad">Capacidad:</label>
+          <input
+            id="capacidad"
+            type="number"
+            formControlName="capacidad"
+            placeholder="Número de personas"
+            required
+          />
+          <small *ngIf="espacioForm.get('capacidad')?.invalid && espacioForm.get('capacidad')?.touched" class="error">
+            Capacidad válida requerida
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="precio_hora">Precio/Hora ($):</label>
+          <input
+            id="precio_hora"
+            type="number"
+            formControlName="precio_hora"
+            placeholder="Precio por hora"
+            step="0.01"
+            required
+          />
+          <small *ngIf="espacioForm.get('precio_hora')?.invalid && espacioForm.get('precio_hora')?.touched" class="error">
+            Precio válido requerido
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción:</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          placeholder="Describe el espacio"
+          rows="4"
+          required
+        ></textarea>
+        <small *ngIf="espacioForm.get('descripcion')?.invalid && espacioForm.get('descripcion')?.touched" class="error">
+          La descripción es requerida
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="horario_disponible">Horario Disponible:</label>
+        <input
+          id="horario_disponible"
+          type="text"
+          formControlName="horario_disponible"
+          placeholder="Ej: 8am-9pm"
+          required
+        />
+        <small *ngIf="espacioForm.get('horario_disponible')?.invalid && espacioForm.get('horario_disponible')?.touched" class="error">
+          El horario es requerido
+        </small>
+      </div>
+
+      <div class="form-group checkbox">
+        <label>
+          <input type="checkbox" formControlName="disponible" />
+          Disponible
+        </label>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-primary" [disabled]="espacioForm.invalid">
+          {{ modoCreacion ? 'Crear Espacio' : 'Guardar Cambios' }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

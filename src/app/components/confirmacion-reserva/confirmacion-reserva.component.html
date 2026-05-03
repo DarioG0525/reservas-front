@@ -1,0 +1,35 @@
+<div class="page">
+  <article class="card success-card" *ngIf="reserva; else emptyState">
+    <div class="eyebrow">Reserva creada</div>
+    <h1>Tu espacio quedó reservado.</h1>
+    <p class="subtitle">Revisa los detalles y, si lo necesitas, puedes borrar esta reserva desde aquí.</p>
+
+    <div class="details">
+      <div><span>Reserva</span><strong>#{{ reserva.id }}</strong></div>
+      <div><span>Usuario</span><strong>{{ reserva.Usuario?.nombre }}</strong></div>
+      <div><span>Espacio</span><strong>{{ reserva.Espacio?.nombre }}</strong></div>
+      <div><span>Fecha</span><strong>{{ formatearFecha(reserva.fecha_reserva) }}</strong></div>
+      <div><span>Horario</span><strong>{{ formatearHora(reserva.hora_inicio) }} - {{ formatearHora(reserva.hora_fin) }}</strong></div>
+        <div><span>Total estimado</span><strong>{{ calcularTotal() }}</strong></div>
+      <div><span>Estado</span><strong>{{ reserva.estado || 'pendiente' }}</strong></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="irAlInicio()">Inicio</button>
+      <button type="button" class="btn ghost" (click)="hacerOtraReserva()">Otra reserva</button>
+      <button type="button" class="btn ghost" (click)="editarReserva()">Editar</button>
+      <button type="button" class="btn danger" (click)="borrarReserva()" [disabled]="borrando">{{ borrando ? 'Borrando...' : 'Borrar reserva' }}</button>
+    </div>
+
+    <div class="message" *ngIf="mensaje">{{ mensaje }}</div>
+  </article>
+
+  <ng-template #emptyState>
+    <article class="card empty-card">
+      <h1>No hay una reserva para mostrar.</h1>
+      <p>Vuelve a espacios y crea una nueva reserva.</p>
+      <button type="button" class="btn primary" (click)="irAlInicio()">Volver al inicio</button>
+    </article>
+  </ng-template>
+</div>
+
